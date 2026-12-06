@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-name">
+      © {year} {site.name} <span class="foot-sep">·</span>
+      <span class="mono">{site.alias}</span>
+    </p>
+    <p class="foot-note">{site.footerNote}</p>
+  </div>
+</footer>

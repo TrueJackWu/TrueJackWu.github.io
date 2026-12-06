@@ -1,0 +1,35 @@
+---
+import type { CardItem } from '../data/site';
+
+interface Props extends CardItem {
+  variant?: 'research' | 'project';
+}
+
+const { no, glyph, status, title, body, tags, variant = 'research' } = Astro.props;
+
+// Collapse the indentation used in site.ts into single spaces.
+const text = body.replace(/\s+/g, ' ').trim();
+
+const statusClass =
+  status === 'archived' ? 'status-done' : status === 'live' ? 'status-live' : 'status-run';
+---
+
+<article class:list={['card', 'reveal', { 'card-proj': variant === 'project' }]}>
+  <div class="card-top">
+    <span class="card-no">{no}</span>
+    {status ? (
+      <span class={`status ${statusClass}`}>{status}</span>
+    ) : (
+      <span class="card-glyph" aria-hidden="true">{glyph}</span>
+    )}
+  </div>
+
+  <h3>{title}</h3>
+  <p>{text}</p>
+
+  <div class="card-foot">
+    <ul class="tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</article>

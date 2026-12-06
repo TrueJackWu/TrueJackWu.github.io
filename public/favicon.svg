@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jack Wu">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#08131f"/>
+  <path d="M20 17v22c0 6.2 3.9 10 9.6 10 5.8 0 9.4-3.8 9.4-10V17"
+        fill="none" stroke="url(#g)" stroke-width="6.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44.5" cy="20.5" r="3.6" fill="#22d3ee"/>
+</svg>

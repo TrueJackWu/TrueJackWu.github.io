@@ -1,0 +1,15 @@
+---
+interface Props {
+  idx: string;
+  title: string;
+  sub?: string;
+}
+
+const { idx, title, sub } = Astro.props;
+---
+
+<div class="sec-head reveal">
+  <span class="sec-idx">{idx}</span>
+  <h2>{title}</h2>
+  {sub && <p class="sec-sub">{sub}</p>}
+</div>
