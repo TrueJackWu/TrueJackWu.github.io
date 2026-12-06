@@ -5,7 +5,7 @@
  * ============================================================
  */
 
-export type CardStatus = 'running' | 'archived' | 'live';
+export type CardStatus = 'running' | 'archived' | 'live' | 'internal';
 
 export interface CardItem {
   /** Display id, e.g. "R.01" or "P.02". */
@@ -15,8 +15,12 @@ export interface CardItem {
   /** Only used by project cards. */
   status?: CardStatus;
   title: string;
+  /** Small Japanese line — flavour, not information. */
+  jp?: string;
   body: string;
   tags: string[];
+  /** Project cards may link out. */
+  href?: string;
 }
 
 export const site = {
@@ -25,18 +29,20 @@ export const site = {
   role: 'M.S. Student · Sichuan University · Chengdu',
   headline: 'Function in, function out.',
 
-  // <title> and meta description
   title: 'Jack Wu — Neural Operators & Scientific ML',
   description:
     'Jack Wu (TrueJackWu). M.S. student in Software Engineering at Sichuan University, ' +
-    'working on neural operators, physics-informed learning and aerodynamic flow surrogates.',
+    'teaching neural networks to do calculus — operator learning for PDEs and flow fields.',
 
   url: 'https://truejackwu.github.io',
 
+  /** Printed in plain text on the page, not hidden behind a button. */
+  email: 'truejackwu@qq.com',
+
   links: {
     github: 'https://github.com/TrueJackWu',
-    email: 'you@example.com', // TODO: replace with your real address
-    scholar: '', // TODO: add a Google Scholar URL when available
+    gitee: 'https://gitee.com/truewzy',
+    scholar: '',
   },
 
   interests: ['Neural Operators', 'AI4Science', 'PDE Surrogates', 'SciML'],
@@ -47,7 +53,6 @@ export const site = {
     alt: 'Illustration of a student at a desk, surrounded by floating equations and flow-field vortices.',
   },
 
-  // The terminal-style strip under the hero.
   status: {
     key: 'operator_learning',
     value: 'training',
@@ -61,39 +66,49 @@ export const site = {
  * Hero paragraph. Inline HTML is allowed — <strong> is styled by the layout.
  */
 export const heroIntro =
-  'I work on <strong>neural operators</strong> — models that learn mappings between ' +
-  'function spaces, so that a costly PDE solver call can become a single forward pass. ' +
-  'Currently on joint training at an aerodynamics research institute, somewhere between ' +
-  'computational fluid dynamics and deep learning.';
+  'I teach neural networks to do calculus. The formal name is <strong>operator learning</strong> — ' +
+  'learning maps between function spaces, so that a solver call becomes a single forward pass. ' +
+  'Currently on joint training at an aerodynamics research institute, which is a fancy way of ' +
+  'saying I argue with flow fields for a living.';
 
 export const about = {
   paragraphs: [
-    `I'm a first-year M.S. student in Software Engineering at Sichuan University, based in
-     Chengdu. My current work sits in joint training with an aerodynamics research institute,
-     where the questions are practical: can a learned operator hold up where a solver is too
-     slow to be used inside an optimization loop?`,
+    `First-year M.S. student in Software Engineering at Sichuan University. On paper I'm doing
+     joint training at an aerodynamics research institute; in practice I spend most of the day
+     convincing a network that a PDE is not a suggestion.`,
 
-    `I came in through reinforcement learning — control, exploration, reward design — and kept
-     the habit of asking what a model actually optimizes. Operator learning appealed to me for
-     the opposite reason RL frustrated me: the target is a function, not a scalar, and the
-     physics either holds or it doesn't.`,
+    `I came in through reinforcement learning and switched when I realized I'd rather have a model
+     that's wrong in ways I can measure than one that's right by accident. Operator learning gives
+     me that: the output is a function, the physics either holds or it doesn't, and there is no
+     reward to hack your way around a divergence.`,
   ],
-  note: `I like experiments that can be re-run, results that get plotted twice, and code that
-         explains why it failed.`,
+  note: `House rules: every run writes its config and seed to disk, every figure gets regenerated
+         from those files, and "basically the same" is not a result.`,
 };
 
-export const currently = [
-  { label: 'Doing', value: 'Operator surrogates for flow fields' },
-  { label: 'Reading', value: 'Neural Operator 2.0, again' },
-  { label: 'Stack', value: 'PyTorch · DeepXDE · CUDA' },
-  { label: 'Based in', value: 'Chengdu, China' },
-  { label: 'Open to', value: 'Collaboration & discussion' },
-];
+/** Renders as the RPG-style status panel next to the bio. */
+export const statusPanel = {
+  level: 'LV. 01',
+  klass: 'Operator Learner',
+  progress: {
+    label: 'M.S. progress',
+    value: 33,
+    note: 'year 1 / 3',
+  },
+  rows: [
+    { label: 'Doing', value: 'Operator surrogates for flow fields' },
+    { label: 'Reading', value: 'Neural Operator 2.0, again' },
+    { label: 'Stack', value: 'PyTorch · DeepXDE · CUDA' },
+    { label: 'Based in', value: 'Chengdu, China' },
+    { label: 'Weakness', value: 'Ablation studies at 2 a.m.' },
+  ],
+};
 
 export const research: CardItem[] = [
   {
     no: 'R.01',
     glyph: '∮',
+    jp: '演算子学習',
     title: 'Neural operator surrogates',
     body: `Learning mesh-free mappings from boundary and initial conditions to full fields, with
            DeepONet and Fourier neural operators as the backbone. The deliverable is not a prettier
@@ -103,15 +118,17 @@ export const research: CardItem[] = [
   {
     no: 'R.02',
     glyph: '∂',
+    jp: '物理情報',
     title: 'Physics-informed training',
     body: `Putting PDE residuals, conservation laws and boundary constraints into the loss so the
            network respects the equation instead of merely fitting samples. Lately interested in
            sampling strategies that cut training cost without buying accuracy back later.`,
-    tags: ['PINN', 'Importance sampling', 'Loss design'],
+    tags: ['PINN', 'Sampling', 'Loss design'],
   },
   {
     no: 'R.03',
     glyph: '≈',
+    jp: '流体予測',
     title: 'Aerodynamic flow prediction',
     body: `Surrogate modelling for configurations where one CFD run costs hours. Building the data
            pipeline, the operator and the error analysis side by side, because a surrogate is only
@@ -123,68 +140,59 @@ export const research: CardItem[] = [
 export const projects: CardItem[] = [
   {
     no: 'P.01',
-    status: 'running',
-    title: 'Operator Zoo',
-    body: `A reproducible benchmark of DeepONet, FNO and PINN variants on standard PDEs. Every run
-           writes its config, seed and metrics to disk, so a figure can be regenerated without
-           retraining anything.`,
-    tags: ['PyTorch', 'DeepXDE', 'Python'],
+    status: 'live',
+    jp: '積分演算子',
+    title: 'Neural Operator',
+    body: `A from-scratch DeepONet that learns the integral operator F(x) = ∫₀ˣ f(t) dt. A
+           Fourier-feature trunk encodes the query point, ten random function families feed the
+           branch, and a separate script tests five families it has seen against three it has not.`,
+    tags: ['PyTorch', 'DeepONet', 'Fourier features'],
+    href: 'https://gitee.com/truewzy/neural-operator',
   },
   {
     no: 'P.02',
-    status: 'running',
+    status: 'internal',
+    jp: '流れ場',
     title: 'Flow Field Surrogate',
-    body: `End-to-end pipeline from mesh data to trained operator to field-level error metrics.
-           Includes the boring but decisive parts: normalization, boundary handling, and a baseline
-           that isn't allowed to lose quietly.`,
-    tags: ['CFD', 'Operator learning'],
+    body: `Operator surrogates for configurations where a single CFD run costs hours. Pipeline,
+           training loop and error analysis are being built side by side; the code stays internal
+           for now.`,
+    tags: ['CFD', 'Surrogate', 'Internal'],
   },
   {
     no: 'P.03',
-    status: 'archived',
-    title: 'Sampling Study',
-    body: `A side investigation into how uniform, residual-based and importance sampling change
-           convergence on stiff PDEs. Small scope, useful conclusion: cheap sampling buys speed but
-           moves the error somewhere less visible.`,
-    tags: ['PINN', 'Experiments'],
-  },
-  {
-    no: 'P.04',
     status: 'live',
+    jp: 'このサイト',
     title: 'This Site',
-    body: `Astro components over a single content file. Builds to plain HTML and CSS, no client-side
-           framework in the output, no dependency that can rot.`,
+    body: `Astro components over one content file, built to plain HTML and CSS with no client
+           runtime. Deploys itself on every push, and the robot in the corner switches the theme.`,
     tags: ['Astro', 'TypeScript', 'GitHub Pages'],
   },
 ];
-
-export const publications = {
-  title: 'Nothing here yet.',
-  before: `A first submission is in progress. I'd rather leave this section blank than pad it.
-           Until then, the code is on`,
-  after: '.',
-};
 
 export interface SectionMeta {
   id: string;
   idx: string;
   title: string;
+  /** Japanese subtitle, set in small type next to the heading. */
+  jp: string;
   sub?: string;
 }
 
 export const sections: SectionMeta[] = [
-  { id: 'about', idx: '01', title: 'About' },
+  { id: 'about', idx: '01', title: 'About', jp: '自己紹介' },
   {
     id: 'research',
     idx: '02',
     title: 'Research',
+    jp: '研究',
     sub: 'Three threads, one question — can a network stand in for a solver?',
   },
   {
     id: 'projects',
     idx: '03',
     title: 'Projects',
+    jp: '制作物',
     sub: 'Things that compile, run, and leave a log behind.',
   },
-  { id: 'publications', idx: '04', title: 'Publications' },
 ];

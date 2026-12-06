@@ -2,14 +2,16 @@
 interface Props {
   idx: string;
   title: string;
+  jp?: string;
   sub?: string;
 }
 
-const { idx, title, sub } = Astro.props;
+const { idx, title, jp, sub } = Astro.props;
 ---
 
 <div class="sec-head reveal">
   <span class="sec-idx">{idx}</span>
   <h2>{title}</h2>
+  {jp && <span class="sec-jp" lang="ja">{jp}</span>}
   {sub && <p class="sec-sub">{sub}</p>}
 </div>

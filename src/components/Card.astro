@@ -5,31 +5,45 @@ interface Props extends CardItem {
   variant?: 'research' | 'project';
 }
 
-const { no, glyph, status, title, body, tags, variant = 'research' } = Astro.props;
+const { no, glyph, status, title, jp, body, tags, href, variant = 'research' } = Astro.props;
 
 // Collapse the indentation used in site.ts into single spaces.
 const text = body.replace(/\s+/g, ' ').trim();
 
-const statusClass =
-  status === 'archived' ? 'status-done' : status === 'live' ? 'status-live' : 'status-run';
+const statusClass = {
+  archived: 'status-done',
+  live: 'status-live',
+  internal: 'status-private',
+  running: 'status-run',
+}[status ?? 'running'];
+
+const statusText = status === 'internal' ? 'private' : status;
+
+const Tag = href ? 'a' : 'article';
+const linkAttrs = href ? { href, target: '_blank', rel: 'noopener' } : {};
 ---
 
-<article class:list={['card', 'reveal', { 'card-proj': variant === 'project' }]}>
+<Tag
+  class:list={['card', 'reveal', { 'card-proj': variant === 'project', 'card-link': Boolean(href) }]}
+  {...linkAttrs}
+>
   <div class="card-top">
     <span class="card-no">{no}</span>
     {status ? (
-      <span class={`status ${statusClass}`}>{status}</span>
+      <span class={`status ${statusClass}`}>{statusText}</span>
     ) : (
       <span class="card-glyph" aria-hidden="true">{glyph}</span>
     )}
   </div>
 
   <h3>{title}</h3>
-  <p>{text}</p>
+  {jp && <p class="card-jp" lang="ja">{jp}</p>}
+  <p class="card-body">{text}</p>
 
   <div class="card-foot">
     <ul class="tags">
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
+    {href && <span class="card-arrow" aria-hidden="true">↗</span>}
   </div>
-</article>
+</Tag>

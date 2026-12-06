@@ -5,21 +5,14 @@ import Hero from '../components/Hero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Card from '../components/Card.astro';
 import Footer from '../components/Footer.astro';
+import Mascot from '../components/Mascot.astro';
 
-import {
-  site,
-  about,
-  currently,
-  research,
-  projects,
-  publications,
-  sections,
-} from '../data/site';
+import { site, about, statusPanel, research, projects, sections } from '../data/site';
 
 /** Collapse the indentation used in site.ts into single spaces. */
 const clean = (value: string): string => value.replace(/\s+/g, ' ').trim();
 
-/** Look up a section's index, title and subtitle. */
+/** Look up a section's index, title, Japanese line and subtitle. */
 const meta = (id: string) => {
   const found = sections.find((section) => section.id === id);
   if (!found) throw new Error(`Unknown section: ${id}`);
@@ -43,13 +36,34 @@ const meta = (id: string) => {
           <p class="aside-note">{clean(about.note)}</p>
         </div>
 
-        <aside class="side-card reveal">
-          <h3>Currently</h3>
+        <aside class="side-card status-card reveal">
+          <div class="status-head">
+            <span class="status-level">{statusPanel.level}</span>
+            <span class="status-class">{statusPanel.klass}</span>
+          </div>
+
+          <div class="exp">
+            <div class="exp-top">
+              <span>{statusPanel.progress.label}</span>
+              <span class="mono">{statusPanel.progress.note}</span>
+            </div>
+            <div
+              class="exp-bar"
+              role="progressbar"
+              aria-valuenow={statusPanel.progress.value}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label={statusPanel.progress.label}
+            >
+              <span style={`width:${statusPanel.progress.value}%`}></span>
+            </div>
+          </div>
+
           <ul class="kv">
-            {currently.map((item) => (
+            {statusPanel.rows.map((row) => (
               <li>
-                <span>{item.label}</span>
-                {item.value}
+                <span>{row.label}</span>
+                {row.value}
               </li>
             ))}
           </ul>
@@ -70,25 +84,12 @@ const meta = (id: string) => {
     <section class="section" id="projects">
       <SectionHead {...meta('projects')} />
 
-      <div class="grid grid-2">
+      <div class="grid grid-3">
         {projects.map((item) => <Card {...item} variant="project" />)}
-      </div>
-    </section>
-
-    <!-- publications -->
-    <section class="section" id="publications">
-      <SectionHead {...meta('publications')} />
-
-      <div class="empty reveal">
-        <span class="empty-mark" aria-hidden="true">∅</span>
-        <p class="empty-title">{publications.title}</p>
-        <p class="empty-sub">
-          {clean(publications.before)}
-          <a href={site.links.github} target="_blank" rel="noopener">GitHub</a>{publications.after}
-        </p>
       </div>
     </section>
   </main>
 
   <Footer />
+  <Mascot />
 </Base>

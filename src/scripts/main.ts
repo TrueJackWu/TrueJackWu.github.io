@@ -1,6 +1,7 @@
 /**
  * ============================================================
- *  Site behaviour — theme, nav state, scroll reveal.
+ *  Site behaviour — theme, nav state, scroll reveal,
+ *  email copy, mascot easter egg.
  *  Bundled by Astro. No runtime dependencies.
  * ============================================================
  */
@@ -42,7 +43,7 @@ function initTheme(): void {
   applyTheme(current);
 }
 
-function toggleTheme(): void {
+function toggleTheme(): Theme {
   const next: Theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
   try {
@@ -50,6 +51,7 @@ function toggleTheme(): void {
   } catch {
     /* storage may be blocked; the choice just won't persist */
   }
+  return next;
 }
 
 /* ---------- nav ---------- */
@@ -103,10 +105,79 @@ function initReveal(): void {
   }, 1400);
 }
 
+/* ---------- email copy ---------- */
+
+async function copyText(text: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    /* fall through to the legacy path */
+  }
+
+  const holder = document.createElement('textarea');
+  holder.value = text;
+  holder.setAttribute('readonly', '');
+  holder.style.position = 'fixed';
+  holder.style.opacity = '0';
+  document.body.appendChild(holder);
+  holder.select();
+  document.execCommand('copy');
+  holder.remove();
+}
+
+function initEmailCopy(): void {
+  const btn = document.getElementById('copyEmail');
+  if (!btn) return;
+
+  const email = btn.dataset.email ?? '';
+  const action = btn.querySelector<HTMLElement>('.email-action');
+  const original = action?.textContent ?? 'copy';
+  let timer = 0;
+
+  btn.addEventListener('click', async () => {
+    await copyText(email);
+
+    btn.classList.add('copied');
+    if (action) action.textContent = 'copied';
+
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.classList.remove('copied');
+      if (action) action.textContent = original;
+    }, 1800);
+  });
+}
+
+/* ---------- mascot ---------- */
+
+function initMascot(): void {
+  const mascot = document.getElementById('mascot');
+  if (!mascot) return;
+
+  const bubble = mascot.querySelector<HTMLElement>('.mascot-bubble');
+  const idle = bubble?.textContent ?? '';
+
+  mascot.addEventListener('click', () => {
+    const theme = toggleTheme();
+
+    if (bubble) {
+      bubble.textContent = theme === 'dark' ? 'ぴこん ✦' : 'ぴこん ✧';
+      window.setTimeout(() => {
+        bubble.textContent = idle;
+      }, 1300);
+    }
+  });
+}
+
 /* ---------- boot ---------- */
 
 initTheme();
 initNav();
 initReveal();
+initEmailCopy();
+initMascot();
 
-document.getElementById('themeBtn')?.addEventListener('click', toggleTheme);
+document.getElementById('themeBtn')?.addEventListener('click', () => {
+  toggleTheme();
+});

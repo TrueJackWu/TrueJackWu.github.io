@@ -355,9 +355,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-art img {
   width: 100%;
   height: auto;
-  border-radius: 22px;
-  border: 1px solid var(--accent-line);
-  box-shadow: 0 30px 70px -40px rgba(10, 21, 32, .55);
+  display: block;
 }
 
 /* terminal status strip */
@@ -546,7 +544,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-bottom: 11px;
 }
 
-.card p {
+.card-body {
   font-size: .9375rem;
   line-height: 1.72;
   color: var(--text-soft);
@@ -585,6 +583,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .card-foot {
   margin-top: auto;
   padding-top: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /* ---------- publications empty state ---------- */
@@ -692,4 +694,309 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .pulse, .cursor { animation: none; }
   .card, .btn, .theme-btn { transition: none; }
   .card:hover { transform: none; }
+}
+
+/* ============================================================
+   2026.12 revision — anime accents, status panel, mascot
+   ============================================================ */
+
+/* ---------- halftone dot grid ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(14, 165, 233, .13) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(120% 70% at 50% 0%, #000 0%, transparent 62%);
+}
+
+[data-theme="dark"] body::after {
+  background-image: radial-gradient(rgba(56, 189, 248, .16) 1px, transparent 1.2px);
+}
+
+/* ---------- japanese accents ---------- */
+.sec-jp {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  color: var(--text-dim);
+  opacity: .75;
+  padding-left: 2px;
+}
+
+.card-jp {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--text-dim);
+  margin: -5px 0 11px;
+}
+
+/* ---------- headline caret ---------- */
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.02em;
+  margin-left: 7px;
+  background: var(--accent);
+  vertical-align: -.15em;
+  opacity: .5;
+  animation: blink 1.2s step-end infinite;
+}
+
+/* ---------- button dot (gitee) ---------- */
+.btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------- email pill ---------- */
+.email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s var(--ease);
+}
+.email-pill:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.email-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.email-pill .ico-mail {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.email-value {
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.email-action {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text-dim);
+  border-left: 1px solid var(--line-strong);
+  padding-left: 8px;
+  transition: color .2s ease;
+}
+.email-pill.copied {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.email-pill.copied .email-action { color: var(--accent-deep); }
+
+/* ---------- illustration frame ---------- */
+.art-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 34px 70px -40px rgba(10, 21, 32, .5);
+}
+
+.art-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: #fff;
+  background: rgba(6, 16, 27, .34);
+  border: 1px solid rgba(255, 255, 255, .34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* ---------- card: link, arrow, private ---------- */
+a.card { color: inherit; }
+.card-link { cursor: pointer; }
+
+.card-arrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition: color .25s ease, transform .25s var(--ease);
+}
+.card-link:hover .card-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.status-private {
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+
+/* ---------- RPG status panel ---------- */
+.status-card { padding-top: 20px; }
+
+.status-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.status-level {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: #fff;
+  background: linear-gradient(140deg, var(--accent), var(--cyan));
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.status-class {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.exp { margin-bottom: 6px; }
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 7px;
+}
+
+.exp-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.exp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+}
+
+/* ---------- mascot ---------- */
+.mascot {
+  position: fixed;
+  right: 22px;
+  bottom: 16px;
+  z-index: 90;
+  width: 92px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 18px rgba(10, 21, 32, .16));
+  transition: transform .35s var(--ease);
+}
+.mascot img { width: 100%; height: auto; display: block; }
+.mascot:hover { transform: translateY(-8px) rotate(-4deg); }
+.mascot:active { transform: translateY(-2px) scale(.95); }
+.mascot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.mascot-bubble {
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% - 2px);
+  transform: translate(50%, 6px);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s var(--ease);
+}
+.mascot:hover .mascot-bubble,
+.mascot:focus-visible .mascot-bubble {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+/* ---------- responsive additions ---------- */
+@media (max-width: 960px) {
+  .mascot { width: 78px; right: 14px; bottom: 12px; }
+}
+
+@media (max-width: 720px) {
+  .email-pill { font-size: 11.5px; padding: 9px 11px; }
+  .email-action { display: none; }
+  .sec-jp { font-size: 9.5px; }
+  .mascot { width: 64px; right: 10px; bottom: 10px; }
+  .art-tag { font-size: 8px; left: 10px; bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .mascot { transition: none; }
+  .mascot:hover { transform: none; }
+}
+
+/* keep the mascot clear of the last block on small screens */
+.foot { padding-bottom: 70px; }
+
+/* Japanese lines need a real CJK face, not the mono stack. */
+.sec-jp,
+.card-jp {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP",
+               "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  font-weight: 500;
+}
+
+/* small screens: the mascot would sit on top of content */
+@media (max-width: 720px) {
+  .mascot { display: none; }
+  .foot { padding-bottom: 0; }
 }
