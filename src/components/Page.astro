@@ -1,0 +1,124 @@
+---
+/**
+ * The whole page body, rendered once per locale.
+ * Routing lives in src/pages/index.astro (en) and src/pages/zh/index.astro (zh);
+ * this component stays locale-agnostic.
+ */
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import SectionHead from './SectionHead.astro';
+import Card from './Card.astro';
+import Footer from './Footer.astro';
+
+import { site, about, statusPanel, research, projects, sections, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+/** Collapse the indentation used in site.ts into single spaces. */
+const clean = (value: string): string => value.replace(/\s+/g, ' ').trim();
+
+/** Look up a section's index, title, Japanese line and subtitle, resolved to one locale. */
+const meta = (id: string) => {
+  const found = sections.find((section) => section.id === id);
+  if (!found) throw new Error(`Unknown section: ${id}`);
+  return {
+    idx: found.idx,
+    title: found.title[locale],
+    jp: found.jp,
+    sub: found.sub?.[locale],
+  };
+};
+---
+
+<Nav locale={locale} />
+
+<main id="main">
+  <Hero locale={locale} />
+
+  <!-- about -->
+  <section class="section" id="about">
+    <SectionHead {...meta('about')} />
+
+    <div class="about-grid">
+      <div class="prose reveal">
+        {about.paragraphs[locale].map((paragraph) => <p>{clean(paragraph)}</p>)}
+        <p class="aside-note">{clean(about.note[locale])}</p>
+      </div>
+
+      <aside class="side-card status-card reveal">
+        <div class="status-head">
+          <span class="status-level">{statusPanel.level}</span>
+          <span class="status-class">{statusPanel.klass[locale]}</span>
+        </div>
+
+        <div class="exp">
+          <div class="exp-top">
+            <span>{statusPanel.progress.label[locale]}</span>
+            <span class="mono">{statusPanel.progress.note[locale]}</span>
+          </div>
+          <div
+            class="exp-bar"
+            role="progressbar"
+            aria-valuenow={statusPanel.progress.value}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label={statusPanel.progress.label[locale]}
+          >
+            <span style={`width:${statusPanel.progress.value}%`}></span>
+          </div>
+        </div>
+
+        <ul class="kv">
+          {statusPanel.rows.map((row) => (
+            <li>
+              <span>{row.label[locale]}</span>
+              {clean(row.value[locale])}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- research -->
+  <section class="section" id="research">
+    <SectionHead {...meta('research')} />
+
+    <div class="grid grid-3">
+      {research.map((item) => <Card {...item} locale={locale} variant="research" />)}
+    </div>
+  </section>
+
+  <!-- projects -->
+  <section class="section" id="projects">
+    <SectionHead {...meta('projects')} />
+
+    <div class="grid grid-3 is-collapsed" id="projGrid">
+      {projects.map((item) => <Card {...item} locale={locale} variant="project" />)}
+    </div>
+
+    {projects.length > 3 && (
+      <div class="more-wrap reveal">
+        <button
+          class="more-btn"
+          id="moreProjects"
+          type="button"
+          aria-expanded="false"
+          aria-controls="projGrid"
+          data-more={site.projectsToggle.more[locale]}
+          data-less={site.projectsToggle.less[locale]}
+        >
+          <span class="more-text">{site.projectsToggle.more[locale]}</span>
+          <svg class="more-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+    )}
+  </section>
+</main>
+
+<Footer locale={locale} />

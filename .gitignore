@@ -10,8 +10,12 @@ _legacy-static/
 
 # preview screenshots
 _preview*.png
+_check_*.png
 
 # system
 .DS_Store
 Thumbs.db
 *.log
+
+# local handover notes — never pushed
+HANDOVER.md

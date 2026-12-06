@@ -1,5 +1,10 @@
 ---
-import { site } from '../data/site';
+import { site, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -9,6 +14,6 @@ const year = new Date().getFullYear();
       © {year} {site.name} <span class="foot-sep">·</span>
       <span class="mono">{site.alias}</span>
     </p>
-    <p class="foot-note">{site.footerNote}</p>
+    <p class="foot-note">{site.footerNote[locale]}</p>
   </div>
 </footer>

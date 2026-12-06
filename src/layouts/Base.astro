@@ -1,17 +1,24 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, type Locale } from '../data/site';
 
 interface Props {
+  locale: Locale;
   title?: string;
   description?: string;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { locale, title = site.title[locale], description = site.description[locale] } = Astro.props;
+
+const isZh = locale === 'zh';
+const htmlLang = isZh ? 'zh-CN' : 'en';
+const path = isZh ? '/zh/' : '/';
+const canonical = `${site.url}${path}`;
+const skipText = isZh ? '跳到正文' : 'Skip to content';
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang={htmlLang} data-theme="light" data-locale={locale}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,13 +31,17 @@ const { title = site.title, description = site.description } = Astro.props;
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content={title} />
-  <meta property="og:description" content={site.headline} />
+  <meta property="og:description" content={site.headline[locale]} />
   <meta property="og:image" content={`${site.url}/hero.jpg`} />
-  <meta property="og:url" content={site.url} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="canonical" href={site.url} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={`${site.url}/`} />
+  <link rel="alternate" hreflang="zh-CN" href={`${site.url}/zh/`} />
+  <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,7 +72,7 @@ const { title = site.title, description = site.description } = Astro.props;
 </head>
 
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{skipText}</a>
   <slot />
 
   <script>

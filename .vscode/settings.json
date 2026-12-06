@@ -1,0 +1,8 @@
+{
+  // Live Server must serve dist/ as the web root, because the built page
+  // references assets with absolute paths (/_astro/...).
+  "liveServer.settings.root": "/dist",
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.CustomBrowser": "chrome",
+  "liveServer.settings.donotShowInfoMsg": true
+}

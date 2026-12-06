@@ -182,6 +182,31 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .nav-links a:hover { color: var(--text); background: var(--bg-soft); }
 
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, transform .2s var(--ease);
+}
+.lang-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .theme-btn {
   display: grid;
   place-items: center;
@@ -298,6 +323,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--accent-deep);
   border-color: var(--accent-line);
   transform: translateY(-1px);
+}
+
+/* The first tag is the identity badge (MBTI), so give it a little colour. */
+.chips li:first-child {
+  color: var(--accent-deep);
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
 }
 
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -497,6 +529,47 @@ ul { margin: 0; padding: 0; list-style: none; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 
+/* Projects: the extra cards stay in the DOM but out of the grid,
+   so rows keep equal heights and the layout never reflows on load. */
+.grid.is-collapsed > *:nth-child(n + 4) { display: none; }
+
+.more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, transform .2s var(--ease);
+}
+.more-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.more-ico {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s var(--ease);
+}
+.more-btn[aria-expanded="true"] .more-ico { transform: rotate(180deg); }
+
 .card {
   position: relative;
   display: flex;
@@ -579,6 +652,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .status-done { color: var(--text-dim); background: var(--bg-soft); }
 .status-live { color: #0f766e; background: #ccfbf1; }
 [data-theme="dark"] .status-live { color: #5eead4; background: #0d2f2b; }
+.status-shipped { color: #92400e; background: #fef3c7; }
+[data-theme="dark"] .status-shipped { color: #fcd34d; background: #3a2c0c; }
+
+/* Placeholder card: nothing to click, nothing shipped yet. */
+.card-soon {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+.card-soon h3 { color: var(--text-soft); }
+.card-soon .card-glyph {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-dim);
+}
 
 .card-foot {
   margin-top: auto;
@@ -917,75 +1005,23 @@ a.card { color: inherit; }
   background: linear-gradient(90deg, var(--accent), var(--cyan));
 }
 
-/* ---------- mascot ---------- */
-.mascot {
-  position: fixed;
-  right: 22px;
-  bottom: 16px;
-  z-index: 90;
-  width: 92px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  filter: drop-shadow(0 12px 18px rgba(10, 21, 32, .16));
-  transition: transform .35s var(--ease);
-}
-.mascot img { width: 100%; height: auto; display: block; }
-.mascot:hover { transform: translateY(-8px) rotate(-4deg); }
-.mascot:active { transform: translateY(-2px) scale(.95); }
-.mascot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 8px;
-  border-radius: 24px;
-}
-
-.mascot-bubble {
-  position: absolute;
-  right: 50%;
-  bottom: calc(100% - 2px);
-  transform: translate(50%, 6px);
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 6px 10px;
-  border-radius: 10px;
-  box-shadow: var(--shadow-soft);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s ease, transform .25s var(--ease);
-}
-.mascot:hover .mascot-bubble,
-.mascot:focus-visible .mascot-bubble {
-  opacity: 1;
-  transform: translate(50%, 0);
-}
-
 /* ---------- responsive additions ---------- */
 @media (max-width: 960px) {
-  .mascot { width: 78px; right: 14px; bottom: 12px; }
+  .nav-tools { gap: 6px; }
 }
 
 @media (max-width: 720px) {
   .email-pill { font-size: 11.5px; padding: 9px 11px; }
   .email-action { display: none; }
   .sec-jp { font-size: 9.5px; }
-  .mascot { width: 64px; right: 10px; bottom: 10px; }
   .art-tag { font-size: 8px; left: 10px; bottom: 10px; }
+  .lang-btn { min-width: 38px; height: 34px; padding: 0 8px; font-size: 11px; }
+  .theme-btn { width: 34px; height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }
-  .mascot { transition: none; }
-  .mascot:hover { transform: none; }
 }
-
-/* keep the mascot clear of the last block on small screens */
-.foot { padding-bottom: 70px; }
 
 /* Japanese lines need a real CJK face, not the mono stack. */
 .sec-jp,
@@ -995,8 +1031,28 @@ a.card { color: inherit; }
   font-weight: 500;
 }
 
-/* small screens: the mascot would sit on top of content */
-@media (max-width: 720px) {
-  .mascot { display: none; }
-  .foot { padding-bottom: 0; }
+/* ---------- Chinese typography ---------- */
+/* Inter has no CJK glyphs, so zh pages lean on a Chinese-first stack
+   and get slightly looser leading and letter-spacing. */
+[data-locale="zh"] body {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+               "Source Han Sans SC", var(--font-sans);
 }
+
+[data-locale="zh"] .headline,
+[data-locale="zh"] .intro,
+[data-locale="zh"] .card-body,
+[data-locale="zh"] .prose p,
+[data-locale="zh"] .aside-note,
+[data-locale="zh"] .sec-sub,
+[data-locale="zh"] .kv li,
+[data-locale="zh"] .foot-note,
+[data-locale="zh"] .chips li {
+  letter-spacing: .01em;
+}
+
+[data-locale="zh"] .card-body,
+[data-locale="zh"] .prose p {
+  line-height: 1.85;
+}
+

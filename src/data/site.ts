@@ -1,11 +1,24 @@
 /**
  * ============================================================
  *  All editable content lives in this file.
- *  Change text here; the components only render what they find.
+ *  Every user-visible string is bilingual: { en, zh }.
+ *  Components pick one by locale; nothing else needs editing.
  * ============================================================
  */
 
-export type CardStatus = 'running' | 'archived' | 'live' | 'internal';
+export type Locale = 'en' | 'zh';
+
+export interface Localized {
+  en: string;
+  zh: string;
+}
+
+export interface LocalizedList {
+  en: string[];
+  zh: string[];
+}
+
+export type CardStatus = 'running' | 'archived' | 'live' | 'shipped' | 'internal';
 
 export interface CardItem {
   /** Display id, e.g. "R.01" or "P.02". */
@@ -14,25 +27,43 @@ export interface CardItem {
   glyph?: string;
   /** Only used by project cards. */
   status?: CardStatus;
-  title: string;
+  title: Localized;
   /** Small Japanese line — flavour, not information. */
   jp?: string;
-  body: string;
-  tags: string[];
+  body: Localized;
+  tags: LocalizedList;
   /** Project cards may link out. */
   href?: string;
+  /** Placeholder card: dashed outline, no status, nothing to click. */
+  soon?: boolean;
 }
 
 export const site = {
   name: 'Jack Wu',
   alias: 'Fysky',
-  role: 'M.S. Student · Sichuan University · Chengdu',
-  headline: 'Function in, function out.',
 
-  title: 'Jack Wu — Neural Operators & Scientific ML',
-  description:
-    'Jack Wu (TrueJackWu). M.S. student in Software Engineering at Sichuan University, ' +
-    'teaching neural networks to do calculus — operator learning for PDEs and flow fields.',
+  role: {
+    en: 'M.S. Student · Sichuan University · Chengdu',
+    zh: '硕士研究生 · 四川大学 · 成都',
+  },
+
+  headline: {
+    en: 'Function in, function out.',
+    zh: '函数进，函数出。',
+  },
+
+  title: {
+    en: 'Jack Wu — Fysky',
+    zh: 'Jack Wu — Fysky',
+  },
+
+  description: {
+    en:
+      'Jack Wu (TrueJackWu). M.S. student in Software Engineering at Sichuan University, ' +
+      'working on neural operators (LNO) for PDEs.',
+    zh:
+      'Jack Wu（TrueJackWu）。四川大学软件工程硕士研究生，方向是神经算子（LNO）。',
+  },
 
   url: 'https://truejackwu.github.io',
 
@@ -45,12 +76,24 @@ export const site = {
     scholar: '',
   },
 
-  interests: ['Neural Operators', 'AI4Science', 'PDE Surrogates', 'SciML'],
+  /** Label on the copy-to-clipboard chip next to the email. */
+  emailAction: {
+    en: 'copy',
+    zh: '复制',
+  },
+
+  interests: {
+    en: ['ENTJ', 'Ex-OIer', 'Sichuan', 'Night Owl'],
+    zh: ['ENTJ', '前 OIer', '四川人', '夜猫子'],
+  },
 
   heroArt: {
     webp: '/hero.webp',
     jpg: '/hero.jpg',
-    alt: 'Illustration of a student at a desk, surrounded by floating equations and flow-field vortices.',
+    alt: {
+      en: 'Illustration of a student at a desk, surrounded by floating equations and flow-field vortices.',
+      zh: '插画：一位学生坐在书桌前，周围浮着方程与流场涡旋。',
+    },
   },
 
   status: {
@@ -59,81 +102,178 @@ export const site = {
     updated: '2026.12',
   },
 
-  footerNote: 'Built with Astro · ships as plain HTML',
+  footerNote: {
+    en: 'Built with Astro · ships as plain HTML',
+    zh: 'Astro 构建 · 纯静态输出',
+  },
+
+  /** Label of the language toggle in the nav. */
+  langSwitch: {
+    en: '中文',
+    zh: 'EN',
+  },
+
+  /** aria-label for the language toggle. */
+  langSwitchLabel: {
+    en: 'Switch to Chinese',
+    zh: 'Switch to English',
+  },
+
+  /** Projects grid: three cards by default, the rest behind a button. */
+  projectsToggle: {
+    more: { en: 'More projects', zh: '更多项目' },
+    less: { en: 'Show less', zh: '收起' },
+  },
 };
 
 /**
  * Hero paragraph. Inline HTML is allowed — <strong> is styled by the layout.
  */
-export const heroIntro =
-  'I teach neural networks to do calculus. The formal name is <strong>operator learning</strong> — ' +
-  'learning maps between function spaces, so that a solver call becomes a single forward pass. ' +
-  'Currently on joint training at an aerodynamics research institute, which is a fancy way of ' +
-  'saying I argue with flow fields for a living.';
+export const heroIntro: Localized = {
+  en:
+    'I teach neural networks to solve PDEs. Translation: instead of grinding through the steps, ' +
+    'the model reads the question and hands in the answer. Before this I wrote backend code and ' +
+    'competed as an OIer; now I\u2019m at Sichuan University, mostly trying to convince a network ' +
+    'that physics isn\u2019t a suggestion — it\u2019s a notice.',
+  zh:
+    '我教神经网络解 PDE。翻译一下：以前让它一步步硬算，现在让它看完题目直接交卷。' +
+    '写过后端，当过 OIer，现在在川大读研，主业是劝一个网络相信——物理不是建议，是通知。',
+};
 
 export const about = {
-  paragraphs: [
-    `First-year M.S. student in Software Engineering at Sichuan University. On paper I'm doing
-     joint training at an aerodynamics research institute; in practice I spend most of the day
-     convincing a network that a PDE is not a suggestion.`,
+  paragraphs: {
+    en: [
+      `From Suining, Sichuan. My degree is in software engineering, and I learned to code the crude
+       way: write it, ship it, get a call at 2 a.m., learn. Three of those systems actually ran — a
+       health tracker, a hospital platform, a caregiver app. That's how "it works on my machine"
+       stopped being a joke.`,
 
-    `I came in through reinforcement learning and switched when I realized I'd rather have a model
-     that's wrong in ways I can measure than one that's right by accident. Operator learning gives
-     me that: the output is a function, the physics either holds or it doesn't, and there is no
-     reward to hack your way around a divergence.`,
-  ],
-  note: `House rules: every run writes its config and seed to disk, every figure gets regenerated
-         from those files, and "basically the same" is not a result.`,
+      `In my final year I decided that making buttons prettier was not the interesting part; knowing
+       why a model is wrong was. So I went from reinforcement learning into operator learning — from
+       the person who tunes hyperparameters to the person who argues with PDEs. Now I'm a first-year
+       M.S. at Sichuan University, and most of my day goes into convincing a network that physics
+       does not converge just because you want it to.`,
+
+      `Outside code, I'm a former OIer: one year running my department's algorithm bootcamp, teaching
+       people to solve problems and getting humbled by theirs. Those skills have since decayed into
+       nodding very convincingly in group meetings.`,
+    ],
+    zh: [
+      `遂宁人，本科专业软件工程。我学编程的方式比较原始：写，上线，然后被半夜的电话教育。
+       健康管理、互联网医院、护工到家，三个系统都真跑起来过——「在我电脑上是好的」这句话，
+       就是这么被打脸打明白的。`,
+
+      `大四那年我想明白一件事：让按钮变好看没什么意思，让模型错了还能说清为什么错，才有意思。
+       于是从强化学习一路摸到算子学习——从「调参的」升级成「跟 PDE 讲道理的」。
+       现在在川大读研，每天的工作是劝一个网络：物理不会因为你想让它收敛，就真的收敛。`,
+
+      `代码之外，我是个前 OIer——当过一年算法训练营部长，教别人刷题，顺便被别人的题教做人。
+       这项技能现在已退化成：在组会上点头，点得又快又有说服力。`,
+    ],
+  },
+  note: {
+    en: `One rule: config and seed go to disk, every figure gets regenerated from those files, and
+         "basically the same" is not a result. The habit came from fixing production bugs, not from
+         a textbook.`,
+    zh: `规矩就一条：配置和种子必须落盘，每张图都得能从文件重新画出来——「差不多一样」不算结果。
+         这毛病，是本科改线上 bug 改出来的。`,
+  },
 };
 
 /** Renders as the RPG-style status panel next to the bio. */
 export const statusPanel = {
   level: 'LV. 01',
-  klass: 'Operator Learner',
+  klass: { en: 'Operator Learner', zh: '算子学习者' },
   progress: {
-    label: 'M.S. progress',
+    label: { en: 'M.S. progress', zh: '硕士进度' },
     value: 33,
-    note: 'year 1 / 3',
+    note: { en: 'year 1 / 3', zh: '第 1 年 / 共 3 年' },
   },
   rows: [
-    { label: 'Doing', value: 'Operator surrogates for flow fields' },
-    { label: 'Reading', value: 'Neural Operator 2.0, again' },
-    { label: 'Stack', value: 'PyTorch · DeepXDE · CUDA' },
-    { label: 'Based in', value: 'Chengdu, China' },
-    { label: 'Weakness', value: 'Ablation studies at 2 a.m.' },
+    {
+      label: { en: 'Doing', zh: '在做' },
+      value: { en: 'Talking a network out of NaN', zh: '劝一个网络别输出 NaN' },
+    },
+    {
+      label: { en: 'Reading', zh: '在读' },
+      value: { en: 'Neural Operator 2.0, again', zh: 'Neural Operator 2.0，又一遍' },
+    },
+    {
+      label: { en: 'Stack', zh: '技术栈' },
+      value: { en: 'PyTorch · DeepXDE · CUDA', zh: 'PyTorch · DeepXDE · CUDA' },
+    },
+    {
+      label: { en: 'Based in', zh: '坐标' },
+      value: { en: 'Chengdu, China', zh: '成都' },
+    },
+    {
+      label: { en: 'Weakness', zh: '弱点' },
+      value: { en: 'Ablation studies at 2 a.m.', zh: '凌晨两点做消融' },
+    },
   ],
 };
 
 export const research: CardItem[] = [
   {
     no: 'R.01',
-    glyph: '∮',
-    jp: '演算子学習',
-    title: 'Neural operator surrogates',
-    body: `Learning mesh-free mappings from boundary and initial conditions to full fields, with
-           DeepONet and Fourier neural operators as the backbone. The deliverable is not a prettier
-           plot — it's a solver call that disappears from the inner loop.`,
-    tags: ['DeepONet', 'FNO', 'Mesh-free'],
+    glyph: '∂',
+    jp: 'ソフトウェア工学',
+    title: {
+      en: 'Software engineering',
+      zh: '软件工程',
+    },
+    body: {
+      en: `Four years of building systems that other people have to run: order flows, permissions,
+           deployment, and the 2 a.m. phone call. The question I care about now is less which
+           framework wins and more what makes a research codebase survive contact with a second
+           person.`,
+      zh: `四年在写别人要跑的代码：订单流、权限、部署，以及凌晨两点的电话。现在关心的不是哪个框架
+           更时髦，而是一个研究代码库怎么才能活过第二个人的接手。`,
+    },
+    tags: {
+      en: ['Vue', 'Spring Boot', 'Reproducibility'],
+      zh: ['Vue', 'Spring Boot', '可复现'],
+    },
   },
   {
     no: 'R.02',
-    glyph: '∂',
-    jp: '物理情報',
-    title: 'Physics-informed training',
-    body: `Putting PDE residuals, conservation laws and boundary constraints into the loss so the
-           network respects the equation instead of merely fitting samples. Lately interested in
-           sampling strategies that cut training cost without buying accuracy back later.`,
-    tags: ['PINN', 'Sampling', 'Loss design'],
+    glyph: '≈',
+    jp: '強化学習',
+    title: {
+      en: 'Reinforcement learning',
+      zh: '强化学习',
+    },
+    body: {
+      en: `Where I started, and still the cleanest way I know to think about sequential decisions.
+           Also the reason I distrust any metric that can be gamed — a lesson that transferred to
+           research faster than I expected.`,
+      zh: `我入门的起点，也是我目前知道的、想清楚序贯决策最干净的路子。它同时让我对任何
+           「能被刷分」的指标保持警惕——这个教训搬到科研里，比我预想的快。`,
+    },
+    tags: {
+      en: ['RL', 'Sequential decisions', 'Reward design'],
+      zh: ['RL', '序贯决策', '奖励设计'],
+    },
   },
   {
     no: 'R.03',
-    glyph: '≈',
-    jp: '流体予測',
-    title: 'Aerodynamic flow prediction',
-    body: `Surrogate modelling for configurations where one CFD run costs hours. Building the data
-           pipeline, the operator and the error analysis side by side, because a surrogate is only
-           as trustworthy as the way you measure its failure.`,
-    tags: ['CFD', 'Surrogate', 'Error analysis'],
+    glyph: '✧',
+    jp: 'アニメ',
+    title: {
+      en: 'Anime & ACG',
+      zh: '二次元',
+    },
+    body: {
+      en: `Watching anime is not slacking off: storyboards, sakuga, direction — twenty-four minutes
+           carrying a whole narrative grammar. I like watching people tell a story with a limited
+           number of frames. It is the furthest thing from my day job, and somehow the most similar.`,
+      zh: `看番在我这儿不算摸鱼：分镜、作画、演出，24 分钟里塞着一整套叙事语法。
+           喜欢看别人怎么用有限的帧数把故事讲圆——这大概是离我专业最远、又最像的一件事。`,
+    },
+    tags: {
+      en: ['Anime', 'Storyboard', 'Sakuga'],
+      zh: ['动画', '分镜', '作画'],
+    },
   },
 ];
 
@@ -142,57 +282,160 @@ export const projects: CardItem[] = [
     no: 'P.01',
     status: 'live',
     jp: '積分演算子',
-    title: 'Neural Operator',
-    body: `A from-scratch DeepONet that learns the integral operator F(x) = ∫₀ˣ f(t) dt. A
+    title: {
+      en: 'Neural Operator',
+      zh: 'Neural Operator',
+    },
+    body: {
+      en: `A from-scratch DeepONet that learns the integral operator F(x) = ∫₀ˣ f(t) dt. A
            Fourier-feature trunk encodes the query point, ten random function families feed the
            branch, and a separate script tests five families it has seen against three it has not.`,
-    tags: ['PyTorch', 'DeepONet', 'Fourier features'],
+      zh: `从零实现的 DeepONet，学习积分算子 F(x) = ∫₀ˣ f(t) dt。傅里叶特征 trunk 负责编码
+           查询点，十类随机函数族喂给 branch；另有脚本拿它见过的五个函数族和没见过的三个做
+           泛化测试。`,
+    },
+    tags: {
+      en: ['PyTorch', 'DeepONet', 'Fourier features'],
+      zh: ['PyTorch', 'DeepONet', '傅里叶特征'],
+    },
     href: 'https://gitee.com/truewzy/neural-operator',
   },
   {
     no: 'P.02',
-    status: 'internal',
-    jp: '流れ場',
-    title: 'Flow Field Surrogate',
-    body: `Operator surrogates for configurations where a single CFD run costs hours. Pipeline,
-           training loop and error analysis are being built side by side; the code stays internal
-           for now.`,
-    tags: ['CFD', 'Surrogate', 'Internal'],
+    status: 'live',
+    jp: '健康管理',
+    title: {
+      en: 'Health Tracker',
+      zh: '健康宝',
+    },
+    body: {
+      en: `A personal health dashboard — weight, sleep, exercise, all in one SPA. Vue with a shared
+           component library, Axios and ECharts on the front, Spring Boot and MyBatis behind it,
+           permissions handled by AOP. It shipped, and for a while people who weren't me used it.`,
+      zh: `个人健康数据的一个看板：体重、睡眠、运动，收在一处。前端 Vue 加自建组件库，
+           Axios 配 ECharts 出图，后端 Spring Boot 与 MyBatis，权限交给 AOP。
+           上线之后，确实有除我以外的人在用。`,
+    },
+    tags: {
+      en: ['Vue', 'Spring Boot', 'ECharts'],
+      zh: ['Vue', 'Spring Boot', 'ECharts'],
+    },
   },
   {
     no: 'P.03',
+    status: 'shipped',
+    jp: '遠隔診療',
+    title: {
+      en: 'Hospital Platform',
+      zh: '互联网医院',
+    },
+    body: {
+      en: `Doctor and pharmacist consoles for an online hospital: appointments, patient records,
+           e-prescriptions, and a WebSocket channel so a consultation doesn't feel like email.
+           Vue Router on the front, Spring Cloud microservices behind. Commercially live.`,
+      zh: `给一个互联网医院做的医生端与药师端：预约、病人档案、电子处方，再加一条 WebSocket，
+           让问诊不至于像发邮件。前端 Vue Router，后端 Spring Cloud 微服务。已商用上线。`,
+    },
+    tags: {
+      en: ['Vue', 'Spring Cloud', 'WebSocket'],
+      zh: ['Vue', 'Spring Cloud', 'WebSocket'],
+    },
+  },
+  {
+    no: 'P.04',
+    status: 'shipped',
+    jp: '訪問介護',
+    title: {
+      en: 'Caregiver App',
+      zh: '护工到家',
+    },
+    body: {
+      en: `A booking platform connecting families with home caregivers. I built the front end and the
+           unglamorous middle: order flow, scheduling, and the states nobody draws in Figma —
+           cancelled, rescheduled, arrived late.`,
+      zh: `把家庭和上门护工连起来的预约平台。我负责前端，以及中间那段最不好看的：订单流、排班，
+           和那些没人会在设计稿里画出来的状态——取消、改约、迟到。`,
+    },
+    tags: {
+      en: ['Full-stack', 'Order flow', 'Commercial'],
+      zh: ['全栈', '订单流', '商用'],
+    },
+  },
+  {
+    no: 'P.05',
     status: 'live',
     jp: 'このサイト',
-    title: 'This Site',
-    body: `Astro components over one content file, built to plain HTML and CSS with no client
-           runtime. Deploys itself on every push, and the robot in the corner switches the theme.`,
-    tags: ['Astro', 'TypeScript', 'GitHub Pages'],
+    title: {
+      en: 'This Site',
+      zh: '这个站点',
+    },
+    body: {
+      en: `Astro components over one content file, built to plain HTML and CSS with no client
+           runtime. Deploys itself on every push, and exists in English and Chinese.`,
+      zh: `一个内容文件加 Astro 组件，构建成纯 HTML 和 CSS，没有客户端运行时。
+           每次 push 自动部署，中英文各有一份静态页。`,
+    },
+    tags: {
+      en: ['Astro', 'TypeScript', 'GitHub Pages'],
+      zh: ['Astro', 'TypeScript', 'GitHub Pages'],
+    },
+  },
+  {
+    no: 'P.06',
+    glyph: '…',
+    jp: 'つづく',
+    soon: true,
+    title: {
+      en: 'To be continued',
+      zh: '未完待续',
+    },
+    body: {
+      en: `Something with a loss curve that actually goes down, ideally. This card is a placeholder —
+           the grid needed a sixth slot, and I needed somewhere to write "soon".`,
+      zh: `最好是一条真的会往下走的 loss 曲线。这张先占位——网格需要第六格，
+           我也需要一个地方写「敬请期待」。`,
+    },
+    tags: {
+      en: ['TBD'],
+      zh: ['TBD'],
+    },
   },
 ];
 
 export interface SectionMeta {
   id: string;
   idx: string;
-  title: string;
+  title: Localized;
   /** Japanese subtitle, set in small type next to the heading. */
   jp: string;
-  sub?: string;
+  sub?: Localized;
 }
 
 export const sections: SectionMeta[] = [
-  { id: 'about', idx: '01', title: 'About', jp: '自己紹介' },
+  {
+    id: 'about',
+    idx: '01',
+    title: { en: 'About', zh: '关于' },
+    jp: '自己紹介',
+  },
   {
     id: 'research',
     idx: '02',
-    title: 'Research',
-    jp: '研究',
-    sub: 'Three threads, one question — can a network stand in for a solver?',
+    title: { en: 'What I do', zh: '在做的事' },
+    jp: 'やっていること',
+    sub: {
+      en: 'Three things I spend most of my time on.',
+      zh: '三件我花时间最多的事。',
+    },
   },
   {
     id: 'projects',
     idx: '03',
-    title: 'Projects',
+    title: { en: 'Projects', zh: '项目' },
     jp: '制作物',
-    sub: 'Things that compile, run, and leave a log behind.',
+    sub: {
+      en: 'Things that compile, run, and leave a log behind.',
+      zh: '能编译、能跑、还会留下日志的东西。',
+    },
   },
 ];

@@ -1,26 +1,49 @@
 ---
-import { site, sections } from '../data/site';
+import { site, sections, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const home = isZh ? '/zh/' : '/';
+const altHref = isZh ? '/' : '/zh/';
+const navLabel = isZh ? '页面导航' : 'Sections';
+const themeLabel = isZh ? '切换主题' : 'Switch theme';
 ---
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Back to top">
+    <a class="brand" href={`${home}#top`} aria-label={isZh ? '回到顶部' : 'Back to top'}>
       <span class="brand-mark" aria-hidden="true">JW</span>
       <span class="brand-text">{site.name}</span>
     </a>
 
-    <nav class="nav-links" aria-label="Sections">
-      {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    <nav class="nav-links" aria-label={navLabel}>
+      {sections.map((s) => <a href={`#${s.id}`}>{s.title[locale]}</a>)}
     </nav>
 
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
-      <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.2" />
-        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
-      </svg>
-      <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
-      </svg>
-    </button>
+    <div class="nav-tools">
+      <a
+        class="lang-btn"
+        id="langBtn"
+        href={altHref}
+        hreflang={isZh ? 'en' : 'zh-CN'}
+        aria-label={site.langSwitchLabel[locale]}
+        title={site.langSwitchLabel[locale]}
+      >
+        {site.langSwitch[locale]}
+      </a>
+
+      <button class="theme-btn" id="themeBtn" type="button" aria-label={themeLabel} title={themeLabel}>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+        </svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
