@@ -313,7 +313,7 @@ export const projects: CardItem[] = [
       en: 'rel L2 1e-3~1e-2 · 74k params · 5 min',
       zh: 'rel L2 1e-3~1e-2 · 7.4万参数 · 5分钟',
     },
-    href: 'https://github.com/TrueJackWu/gentel-neural-operator-guide',
+    href: 'https://github.com/TrueJackWu/gentle-neural-operator-guide',
   },
   {
     no: 'P.02',
