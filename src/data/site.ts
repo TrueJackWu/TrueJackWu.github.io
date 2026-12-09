@@ -36,6 +36,13 @@ export interface CardItem {
   href?: string;
   /** Placeholder card: dashed outline, no status, nothing to click. */
   soon?: boolean;
+  /**
+   * One line of hard facts rendered under the body, above the tags.
+   * Only things that are actually true and can be pointed at: measured error,
+   * parameter count, console count, bundle size. Never a vanity metric.
+   * Numbers alone read as bragging — pair them with a reference in `body`.
+   */
+  spec?: Localized;
 }
 
 export const site = {
@@ -200,7 +207,10 @@ export const statusPanel = {
     },
     {
       label: { en: 'Stack', zh: '技术栈' },
-      value: { en: 'PyTorch · DeepXDE · CUDA', zh: 'PyTorch · DeepXDE · CUDA' },
+      value: {
+        en: 'PyTorch · DeepXDE (learning: CUDA / Triton)',
+        zh: 'PyTorch · DeepXDE（学习中：CUDA/Triton）',
+      },
     },
     {
       label: { en: 'Based in', zh: '坐标' },
@@ -281,24 +291,29 @@ export const projects: CardItem[] = [
   {
     no: 'P.01',
     status: 'live',
-    jp: '積分演算子',
+    jp: '演算子の教科書',
     title: {
-      en: 'Neural Operator',
-      zh: 'Neural Operator',
+      en: 'Neural Operators: A Primer',
+      zh: '神经算子简明教程',
     },
     body: {
-      en: `A from-scratch DeepONet that learns the integral operator F(x) = ∫₀ˣ f(t) dt. A
-           Fourier-feature trunk encodes the query point, ten random function families feed the
-           branch, and a separate script tests five families it has seen against three it has not.`,
-      zh: `从零实现的 DeepONet，学习积分算子 F(x) = ∫₀ˣ f(t) dt。傅里叶特征 trunk 负责编码
-           查询点，十类随机函数族喂给 branch；另有脚本拿它见过的五个函数族和没见过的三个做
-           泛化测试。`,
+      en: `Three operators by hand: DeepONet and FNO on F(x) = ∫₀ˣ f(t) dt, LNO marching a 2-D
+           field. The baseline is deliberately dumb — do nothing. On heat, a naive explicit step
+           scores worse than doing nothing, because it steps past the 2-D stability limit; the
+           operator carries no such limit, and lands below even the stabilised classical scheme.`,
+      // Kept on one line: the body is collapsed into single spaces at render
+      // time, so a wrapped CJK string would grow a stray space mid-word.
+      zh: `三个算子全手搓：DeepONet、FNO 学积分算子 F(x) = ∫₀ˣ f(t) dt，LNO 把二维场往前推。对照组故意选最笨的——什么都不做。结果热方程上，一步朴素显式差分比什么都不做还差，因为它踩过了二维稳定界；算子不用背这个包袱，误差还比补到稳定的传统格式更低。`,
     },
     tags: {
-      en: ['PyTorch', 'DeepONet', 'Fourier features'],
-      zh: ['PyTorch', 'DeepONet', '傅里叶特征'],
+      en: ['PyTorch', 'DeepONet', 'FNO', 'LNO'],
+      zh: ['PyTorch', 'DeepONet', 'FNO', 'LNO'],
     },
-    href: 'https://gitee.com/truewzy/neural-operator',
+    spec: {
+      en: 'rel L2 1e-3~1e-2 · 74k params · 5 min',
+      zh: 'rel L2 1e-3~1e-2 · 7.4万参数 · 5分钟',
+    },
+    href: 'https://github.com/TrueJackWu/gentel-neural-operator-guide',
   },
   {
     no: 'P.02',
@@ -320,6 +335,10 @@ export const projects: CardItem[] = [
       en: ['Vue', 'Spring Boot', 'ECharts'],
       zh: ['Vue', 'Spring Boot', 'ECharts'],
     },
+    spec: {
+      en: 'One SPA · 3 metrics · real users besides me',
+      zh: '单页应用 · 3 个维度 · 有真人在用',
+    },
   },
   {
     no: 'P.03',
@@ -339,6 +358,10 @@ export const projects: CardItem[] = [
     tags: {
       en: ['Vue', 'Spring Cloud', 'WebSocket'],
       zh: ['Vue', 'Spring Cloud', 'WebSocket'],
+    },
+    spec: {
+      en: '2 consoles · 1 WebSocket · commercial',
+      zh: '医生端 + 药师端 · 1 条 WebSocket · 已商用',
     },
   },
   {
@@ -360,6 +383,10 @@ export const projects: CardItem[] = [
       en: ['Full-stack', 'Order flow', 'Commercial'],
       zh: ['全栈', '订单流', '商用'],
     },
+    spec: {
+      en: 'Order flow · 3 edge states · commercial',
+      zh: '订单流 · 3 类异常状态 · 已商用',
+    },
   },
   {
     no: 'P.05',
@@ -378,6 +405,10 @@ export const projects: CardItem[] = [
     tags: {
       en: ['Astro', 'TypeScript', 'GitHub Pages'],
       zh: ['Astro', 'TypeScript', 'GitHub Pages'],
+    },
+    spec: {
+      en: '17 KB HTML · 18 KB CSS · 0 KB external JS',
+      zh: '17 KB HTML · 18 KB CSS · 0 KB 外部 JS',
     },
   },
   {
@@ -398,6 +429,10 @@ export const projects: CardItem[] = [
     tags: {
       en: ['TBD'],
       zh: ['TBD'],
+    },
+    spec: {
+      en: '0 lines · 1 placeholder · still cooking',
+      zh: '0 行代码 · 1 个占位 · 还在煮',
     },
   },
 ];

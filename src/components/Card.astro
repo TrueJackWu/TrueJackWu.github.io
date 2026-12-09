@@ -6,7 +6,7 @@ interface Props extends CardItem {
   variant?: 'research' | 'project';
 }
 
-const { no, glyph, status, title, jp, body, tags, href, soon = false, locale, variant = 'research' } =
+const { no, glyph, status, title, jp, body, tags, href, soon = false, locale, variant = 'research', spec } =
   Astro.props;
 
 // Collapse the indentation used in site.ts into single spaces.
@@ -55,6 +55,8 @@ const linkAttrs = href ? { href, target: '_blank', rel: 'noopener' } : {};
   <h3>{title[locale]}</h3>
   {jp && <p class="card-jp" lang="ja">{jp}</p>}
   <p class="card-body">{text}</p>
+
+  {spec && <p class="card-spec">{spec[locale]}</p>}
 
   <div class="card-foot">
     <ul class="tags">

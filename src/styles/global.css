@@ -677,6 +677,20 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 12px;
 }
 
+/* The number line. Small, mono, deliberately quiet: it should read as a
+   spec sheet footer, not as a second paragraph competing with the body. */
+.card-spec {
+  margin-top: 15px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: .01em;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- publications empty state ---------- */
 .empty {
   border: 1px dashed var(--line-strong);
@@ -1054,5 +1068,12 @@ a.card { color: inherit; }
 [data-locale="zh"] .card-body,
 [data-locale="zh"] .prose p {
   line-height: 1.85;
+}
+
+/* Mono at 10.5px is unreadable for CJK — give the spec line a touch more room. */
+[data-locale="zh"] .card-spec {
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: .02em;
 }
 
