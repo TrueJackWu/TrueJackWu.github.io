@@ -3,14 +3,21 @@
  * The whole page body, rendered once per locale.
  * Routing lives in src/pages/index.astro (en) and src/pages/zh/index.astro (zh);
  * this component stays locale-agnostic.
+ *
+ * Section order is deliberately: hero → character → about → interests →
+ * quest → projects. It matches `sections` in site.ts, which also drives the nav.
  */
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import SectionHead from './SectionHead.astro';
 import Card from './Card.astro';
+import Character from './Character.astro';
+import Interests from './Interests.astro';
+import Quest from './Quest.astro';
+import CodeWindow from './CodeWindow.astro';
 import Footer from './Footer.astro';
 
-import { site, about, statusPanel, research, projects, sections, type Locale } from '../data/site';
+import { site, about, projects, sections, type Locale } from '../data/site';
 
 interface Props {
   locale: Locale;
@@ -38,7 +45,10 @@ const meta = (id: string) => {
 <main id="main">
   <Hero locale={locale} />
 
-  <!-- about -->
+  <!-- 01 character -->
+  <Character locale={locale} />
+
+  <!-- 02 about -->
   <section class="section" id="about">
     <SectionHead {...meta('about')} />
 
@@ -48,51 +58,17 @@ const meta = (id: string) => {
         <p class="aside-note">{clean(about.note[locale])}</p>
       </div>
 
-      <aside class="side-card status-card reveal">
-        <div class="status-head">
-          <span class="status-level">{statusPanel.level}</span>
-          <span class="status-class">{statusPanel.klass[locale]}</span>
-        </div>
-
-        <div class="exp">
-          <div class="exp-top">
-            <span>{statusPanel.progress.label[locale]}</span>
-            <span class="mono">{statusPanel.progress.note[locale]}</span>
-          </div>
-          <div
-            class="exp-bar"
-            role="progressbar"
-            aria-valuenow={statusPanel.progress.value}
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-label={statusPanel.progress.label[locale]}
-          >
-            <span style={`width:${statusPanel.progress.value}%`}></span>
-          </div>
-        </div>
-
-        <ul class="kv">
-          {statusPanel.rows.map((row) => (
-            <li>
-              <span>{row.label[locale]}</span>
-              {clean(row.value[locale])}
-            </li>
-          ))}
-        </ul>
-      </aside>
+      <CodeWindow locale={locale} />
     </div>
   </section>
 
-  <!-- research -->
-  <section class="section" id="research">
-    <SectionHead {...meta('research')} />
+  <!-- 03 interests -->
+  <Interests locale={locale} />
 
-    <div class="grid grid-3">
-      {research.map((item) => <Card {...item} locale={locale} variant="research" />)}
-    </div>
-  </section>
+  <!-- 04 main quest -->
+  <Quest locale={locale} />
 
-  <!-- projects -->
+  <!-- 05 projects -->
   <section class="section" id="projects">
     <SectionHead {...meta('projects')} />
 

@@ -1,0 +1,97 @@
+---
+/**
+ * 01 · Character sheet.
+ * A game-style stat card: portrait on the left, title and stats on the right.
+ * Everything comes from `characterPanel` in site.ts.
+ */
+import SectionHead from './SectionHead.astro';
+import { characterPanel, sections, site, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const meta = sections.find((section) => section.id === 'character')!;
+const progress = characterPanel.progress;
+---
+
+<section class="section" id="character">
+  <SectionHead
+    idx={meta.idx}
+    title={meta.title[locale]}
+    jp={meta.jp}
+    sub={meta.sub?.[locale]}
+  />
+
+  <div class="char-card reveal">
+    <figure class="char-art">
+      <picture>
+        <source srcset={site.heroArt.webp} type="image/webp" />
+        <img
+          src={site.heroArt.jpg}
+          width="900"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+          alt={site.heroArt.alt[locale]}
+        />
+      </picture>
+      <span class="char-level mono">{characterPanel.level}</span>
+    </figure>
+
+    <div class="char-body">
+      <div class="char-top">
+        <div>
+          <span class="char-kicker">{characterPanel.kicker[locale]}</span>
+          <h3 class="char-title">{characterPanel.title[locale]}</h3>
+          <p class="char-alias mono">{characterPanel.alias}</p>
+        </div>
+        <span class="char-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="m16 3 3.2 8.8L28 15l-8.8 3.2L16 27l-3.2-8.8L4 15l8.8-3.2Z" />
+            <circle cx="16" cy="15" r="3" />
+          </svg>
+        </span>
+      </div>
+
+      <dl class="stat-grid">
+        {characterPanel.stats.map((stat) => (
+          <div class="stat">
+            <dt class="mono">{stat.label[locale]}</dt>
+            <dd>{stat.value[locale]}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="char-now">
+        <h4 class="char-now-title">{characterPanel.statusTitle[locale]}</h4>
+        <ul class="char-rows">
+          {characterPanel.status.map((row) => (
+            <li>
+              <span class="mono">{row.label[locale]}</span>
+              <span>{row.value[locale]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span>{progress.label[locale]}</span>
+          <span class="mono">{progress.note[locale]}</span>
+        </div>
+        <div
+          class="exp-bar"
+          role="progressbar"
+          aria-valuenow={progress.value}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label={progress.label[locale]}
+        >
+          <span style={`width:${progress.value}%`}></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

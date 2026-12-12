@@ -1,0 +1,67 @@
+---
+/**
+ * 03 · Interest gallery.
+ * Four cards, each with a hand-drawn line SVG keyed by `item.key`.
+ */
+import SectionHead from './SectionHead.astro';
+import { interestsGallery, sections, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const meta = sections.find((section) => section.id === 'interests')!;
+---
+
+<section class="section" id="interests">
+  <SectionHead
+    idx={meta.idx}
+    title={meta.title[locale]}
+    jp={meta.jp}
+    sub={meta.sub?.[locale]}
+  />
+
+  <div class="gallery">
+    {interestsGallery.map((item) => (
+      <article class="card gallery-card reveal">
+        <div class="gallery-art" aria-hidden="true">
+          {item.key === 'ride' && (
+            <svg viewBox="0 0 100 100">
+              <circle cx="27" cy="69" r="17" />
+              <circle cx="75" cy="69" r="17" />
+              <path d="m27 69 15-31 15 31H27l12-20h27l9 20M38 38h13M60 31h12l3 18M15 25c12-8 24-8 35 0M70 20l9-7" />
+            </svg>
+          )}
+          {item.key === 'anime' && (
+            <svg viewBox="0 0 100 100">
+              <rect x="15" y="22" width="70" height="49" rx="7" />
+              <path d="m43 36 19 11-19 11ZM37 79h26M50 71v8M24 15l8 7M76 15l-8 7" />
+              <path d="M24 54c6-7 12-7 18 0M62 34c4 3 7 3 11 0" opacity=".45" />
+            </svg>
+          )}
+          {item.key === 'tea' && (
+            <svg viewBox="0 0 100 100">
+              <path d="M24 43h49c0 24-9 33-25 33S24 67 24 43Z" />
+              <path d="M73 48h7c12 0 12 17 0 17h-8M19 82h61M33 35c-8-9 7-10 0-20M50 35c-8-9 7-10 0-20M66 35c-8-9 7-10 0-20" />
+              <path d="M28 50c11 5 27 5 40 0" opacity=".45" />
+            </svg>
+          )}
+          {item.key === 'walk' && (
+            <svg viewBox="0 0 100 100">
+              <path d="M17 83V41l19-12v54M36 83V20l27 11v52M63 83V45l20-9v47M10 83h80" />
+              <path d="M46 33h6M46 45h6M46 57h6M23 47h5M23 59h5M70 54h5M70 65h5" />
+              <path d="M14 89c18-8 26 8 43 0s24 4 33-2" stroke-dasharray="3 4" />
+            </svg>
+          )}
+        </div>
+
+        <div class="gallery-head">
+          <h3>{item.title[locale]}</h3>
+          <span class="mono">{item.tag}</span>
+        </div>
+        <p class="card-body">{item.body[locale].replace(/\s+/g, ' ').trim()}</p>
+      </article>
+    ))}
+  </div>
+</section>

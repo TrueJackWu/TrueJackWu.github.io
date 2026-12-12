@@ -1,0 +1,31 @@
+---
+/**
+ * 04 · Main quest.
+ * Three equal cards — the three things the hours actually go to.
+ * Same card shape as the site's original "what I do" block, so it reads
+ * as part of the same family as Projects; `quests` lives in site.ts.
+ */
+import SectionHead from './SectionHead.astro';
+import Card from './Card.astro';
+import { quests, sections, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const meta = sections.find((section) => section.id === 'quest')!;
+---
+
+<section class="section" id="quest">
+  <SectionHead
+    idx={meta.idx}
+    title={meta.title[locale]}
+    jp={meta.jp}
+    sub={meta.sub?.[locale]}
+  />
+
+  <div class="grid grid-3">
+    {quests.map((item) => <Card {...item} locale={locale} variant="research" />)}
+  </div>
+</section>

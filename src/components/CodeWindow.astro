@@ -1,0 +1,29 @@
+---
+/**
+ * The little "player.config.ts" window beside the bio.
+ * The code itself is fixed; only the title and the comment are localized.
+ */
+import { codeWindow, interestsGallery, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const tags = interestsGallery.map((item) => item.tag.toLowerCase()).join("', '");
+---
+
+<div class="code-window reveal">
+  <div class="code-head">
+    <span class="code-dot"></span>
+    <span class="code-dot"></span>
+    <span class="code-dot"></span>
+    <span class="code-file mono">{codeWindow.file}</span>
+  </div>
+
+  <pre class="code-body mono"><code><span class="ln"><span class="kw">const</span> <span class="id">mainJob</span> = <span class="str">'writing code'</span>;</span>
+<span class="ln"><span class="kw">const</span> <span class="id">favorite</span> = <span class="str">'anime'</span>;</span>
+<span class="ln"><span class="kw">const</span> <span class="id">title</span> = <span class="str">'{codeWindow.title[locale]}'</span>;</span>
+<span class="ln"><span class="kw">const</span> <span class="id">interests</span> = [<span class="str">'{tags}'</span>];</span>
+<span class="ln"><span class="cm">{codeWindow.comment[locale]}</span></span></code></pre>
+</div>
